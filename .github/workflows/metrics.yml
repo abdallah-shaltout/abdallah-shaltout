@@ -1,0 +1,62 @@
+# Renders metrics.svg (the stats card on the profile README) with lowlighter/metrics.
+# Needs one repository secret: METRICS_TOKEN, a classic personal access token
+# with the `repo` and `read:user` scopes. PAGESPEED_TOKEN is optional.
+name: Metrics
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # every day at 03:00 UTC
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: [".github/workflows/metrics.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  github-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: abdallah-shaltout
+          filename: metrics.svg
+          template: classic
+          config_display: large
+          config_timezone: Africa/Cairo
+
+          # Header, activity, community and repository stats
+          base: header, activity, community, repositories, metadata
+          repositories: 200 # account has ~165 repos; default is 100
+          repositories_affiliations: owner, collaborator
+
+          # 3D contributions calendar + streak
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: half-year
+
+          # Coding habits: commits per hour, per day, language activity
+          plugin_habits: yes
+          plugin_habits_from: 200
+          plugin_habits_days: 14
+          plugin_habits_facts: yes
+          plugin_habits_charts: yes
+          plugin_habits_trim: yes
+
+          # Most used languages (build tooling and generated platform code ignored)
+          plugin_languages: yes
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+          plugin_languages_limit: 8
+          plugin_languages_ignored: >-
+            handlebars, batchfile, powershell, shell, nsis, cmake, typst,
+            c, c++, objective-c, swift, kotlin, plpgsql
+
+          # Lines added / removed
+          plugin_lines: yes
+
+          # Lighthouse scores for the portfolio
+          plugin_pagespeed: yes
+          plugin_pagespeed_url: https://shaltoutdev.com
+          plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}
