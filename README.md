@@ -10,11 +10,15 @@
   <a href="https://wa.me/201554673489"><img src="https://img.shields.io/badge/WhatsApp-Message_me-25d366?style=flat-square&logo=whatsapp&logoColor=white&labelColor=0d1117" alt="WhatsApp" /></a>
 </p>
 
+<p align="center">
+  <img src="metrics.svg" alt="Abdallah Shaltout's GitHub metrics: activity, languages, contributions calendar, coding habits, PageSpeed scores and technologies" />
+</p>
+
 ---
 
 I've been shipping production software since 2020: the point-of-sale system at the counter, the ERP behind the clinic, the dashboard a store owner opens every morning. One developer across the whole stack, from the database schema to the Flutter app in your customer's pocket.
 
-Most of my work is client code, so it lives in private repositories. The language stats below include it.
+Most of my work is client code, so it lives in private repositories. The card above counts it.
 
 ### What I build
 
@@ -31,22 +35,10 @@ My interfaces ship bilingual, Arabic and English, with right-to-left layouts bui
 
 ### Stack
 
-<p>
-  <img src="https://skillicons.dev/icons?i=vue,nuxtjs,ts,js,nodejs,express,mongodb,postgres,redis,tailwind&perline=10" alt="Vue, Nuxt, TypeScript, JavaScript, Node.js, Express, MongoDB, PostgreSQL, Redis, Tailwind CSS" />
-  <br />
-  <img src="https://skillicons.dev/icons?i=flutter,dart,rust,tauri,python,bun,docker,linux,git,figma&perline=10" alt="Flutter, Dart, Rust, Tauri, Python, Bun, Docker, Linux, Git, Figma" />
-</p>
-
 - **Frontend:** Vue 3, Nuxt, TypeScript, Tailwind CSS, shadcn-vue
 - **Backend:** Node.js, Express, MongoDB, PostgreSQL, Redis, BullMQ, Socket.IO
 - **Apps:** Flutter for mobile, Tauri (Rust) for desktop
 - **AI:** MCP servers, RAG with vector search, WhatsApp automation
-
-### By the numbers
-
-<p align="center">
-  <img src="metrics.svg" alt="Abdallah Shaltout's GitHub metrics: activity, contributions calendar, coding habits, languages and portfolio PageSpeed scores" />
-</p>
 
 ### Right now
 
