@@ -1,6 +1,6 @@
 # Renders metrics.svg (the stats card on the profile README) with lowlighter/metrics.
 # Needs one repository secret: METRICS_TOKEN, a classic personal access token
-# with the `repo` and `read:user` scopes. PAGESPEED_TOKEN is optional.
+# with the `repo` and `read:user` scopes.
 name: Metrics
 
 on:
@@ -36,14 +36,6 @@ jobs:
           plugin_isocalendar: yes
           plugin_isocalendar_duration: half-year
 
-          # Coding habits: commits per hour, per day, language activity
-          plugin_habits: yes
-          plugin_habits_from: 200
-          plugin_habits_days: 14
-          plugin_habits_facts: yes
-          plugin_habits_charts: yes
-          plugin_habits_trim: yes
-
           # Most used languages (build tooling and generated platform code ignored)
           plugin_languages: yes
           plugin_languages_sections: most-used
@@ -55,8 +47,6 @@ jobs:
 
           # Lines added / removed
           plugin_lines: yes
+          plugin_lines_delay: 30 # GitHub computes repo stats lazily; wait and retry
 
-          # Lighthouse scores for the portfolio
-          plugin_pagespeed: yes
-          plugin_pagespeed_url: https://shaltoutdev.com
-          plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}
+          debug: yes
