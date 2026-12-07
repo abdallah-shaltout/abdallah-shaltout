@@ -18,7 +18,7 @@ Most of my work is client code, so it lives in private repositories. The languag
 
 ### What I build
 
-| | |
+| Product | What it covers |
 |---|---|
 | **Multi-tenant SaaS** | One codebase serving many businesses: storefronts, tenant dashboards, admin panels and payment gateways. |
 | **Point of sale** | Web, desktop, tablet and mobile clients running on one backend, so every screen shows the same numbers. |
