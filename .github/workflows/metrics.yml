@@ -30,6 +30,7 @@ jobs:
           # Header, activity, community and repository stats
           base: header, activity, community, repositories, metadata
           repositories: 200 # account has ~165 repos; default is 100
+          repositories_batch: 20 # 100 per query times out on this account
           repositories_affiliations: owner, collaborator
 
           # 3D contributions calendar + streak
