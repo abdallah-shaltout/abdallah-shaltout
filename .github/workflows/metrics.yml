@@ -29,8 +29,10 @@ jobs:
 
           # Header, activity, community and repository stats
           base: header, activity, community, repositories, metadata
-          repositories: 200 # account has ~165 repos; default is 100
-          repositories_batch: 20 # 100 per query times out on this account
+          # Must be equal: the action stops paging after the first batch whenever
+          # batch < repositories, and a batch of 100 times out on this account.
+          repositories: 50
+          repositories_batch: 50
           repositories_affiliations: owner, collaborator
 
           # 3D contributions calendar + streak
@@ -50,4 +52,3 @@ jobs:
           plugin_lines: yes
           plugin_lines_delay: 30 # GitHub computes repo stats lazily; wait and retry
 
-          debug: yes
